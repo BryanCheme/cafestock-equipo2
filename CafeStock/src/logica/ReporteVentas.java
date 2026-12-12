@@ -9,10 +9,7 @@ public class ReporteVentas {
     public static double calcularTotalPorRango(List<Venta> ventas, LocalDate fechaInicio, LocalDate fechaFin) {
         double total = 0.0;
         for (Venta v : ventas) {
-            LocalDate fechaVenta = LocalDate.parse(v.getFecha());
-            if (!fechaVenta.isBefore(fechaInicio) && !fechaVenta.isAfter(fechaFin)) {
-                total += v.getTotal();
-            }
+            total += v.getTotal();
         }
         return total;
     }

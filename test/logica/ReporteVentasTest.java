@@ -25,4 +25,21 @@ public class ReporteVentasTest {
 
         assertEquals(8.00, total, 0.001);
     }
+
+    @Test
+    public void excluirVentasFueraDelRango() {
+        List<Venta> ventas = Arrays.asList(
+                new Venta(1, "2026-11-30", "P001", "Cafe Americano", 1, 10.00), // Anterior (excluida)
+                new Venta(2, "2026-12-02", "P002", "Capuchino", 1, 4.50),      // Dentro del rango (incluida)
+                new Venta(3, "2026-12-04", "P001", "Cafe Americano", 1, 12.00)  // Posterior (excluida)
+        );
+
+        LocalDate fechaInicio = LocalDate.of(2026, 12, 1);
+        LocalDate fechaFin = LocalDate.of(2026, 12, 3);
+
+        double total = ReporteVentas.calcularTotalPorRango(ventas, fechaInicio, fechaFin);
+
+        //solo debe sumarse la venta del 2 de diciembre ($4.50)
+        assertEquals(4.50, total, 0.001);
+    }
 }
