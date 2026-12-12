@@ -13,9 +13,7 @@ public class ReporteVentasTest {
     public void calcularTotalIncluyendoFechasLimite() {
         List<Venta> ventas = Arrays.asList(
                 new Venta(1, "2026-12-01", "P001", "Cafe Americano", 1, 3.00),
-                new Venta(2, "2026-12-03", "P002", "Capuchino", 1, 5.00),
-                new Venta(3, "2026-11-30", "P001", "Cafe Americano", 1, 10.00),
-                new Venta(4, "2026-12-04", "P002", "Capuchino", 1, 10.00)
+                new Venta(2, "2026-12-03", "P002", "Capuchino", 1, 5.00)
         );
 
         LocalDate fechaInicio = LocalDate.of(2026, 12, 1);
@@ -29,9 +27,9 @@ public class ReporteVentasTest {
     @Test
     public void excluirVentasFueraDelRango() {
         List<Venta> ventas = Arrays.asList(
-                new Venta(1, "2026-11-30", "P001", "Cafe Americano", 1, 10.00), // Anterior (excluida)
-                new Venta(2, "2026-12-02", "P002", "Capuchino", 1, 4.50),      // Dentro del rango (incluida)
-                new Venta(3, "2026-12-04", "P001", "Cafe Americano", 1, 12.00)  // Posterior (excluida)
+                new Venta(1, "2026-11-30", "P001", "Cafe Americano", 1, 10.00),
+                new Venta(2, "2026-12-02", "P002", "Capuchino", 1, 4.50),
+                new Venta(3, "2026-12-04", "P001", "Cafe Americano", 1, 12.00)
         );
 
         LocalDate fechaInicio = LocalDate.of(2026, 12, 1);
@@ -39,7 +37,27 @@ public class ReporteVentasTest {
 
         double total = ReporteVentas.calcularTotalPorRango(ventas, fechaInicio, fechaFin);
 
-        //solo debe sumarse la venta del 2 de diciembre ($4.50)
         assertEquals(4.50, total, 0.001);
+    }
+
+    @Test
+    public void ordenarTopCincoPorUnidades() {
+        List<Venta> ventas = Arrays.asList(
+                new Venta(1, "2026-12-01", "P006", "Te Verde", 1, 2.00),
+                new Venta(2, "2026-12-01", "P002", "Capuchino", 9, 27.00),
+                new Venta(3, "2026-12-02", "P004", "Mocachino", 4, 14.00),
+                new Venta(4, "2026-12-02", "P001", "Cafe Americano", 7, 14.00),
+                new Venta(5, "2026-12-02", "P001", "Cafe Americano", 5, 10.00), // P001 suma 7 + 5 = 12 unidades
+                new Venta(6, "2026-12-03", "P003", "Latte", 7, 21.00),
+                new Venta(7, "2026-12-03", "P005", "Expreso", 3, 4.50)
+        );
+
+        LocalDate fechaInicio = LocalDate.of(2026, 12, 1);
+        LocalDate fechaFin = LocalDate.of(2026, 12, 3);
+
+        List<String> topCinco = ReporteVentas.obtenerTopCincoProductos(ventas, fechaInicio, fechaFin);
+
+        assertEquals(5, topCinco.size());
+        assertEquals(Arrays.asList("P001", "P002", "P003", "P004", "P005"), topCinco);
     }
 }
