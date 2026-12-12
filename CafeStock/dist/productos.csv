@@ -1,5 +1,7 @@
 CAF01;Café pasado;0.75;35;10
-EMP01;Empanada de queso;1.00;21;8
+EMP01;Empanada de queso;3.0;21;8
 JUG01;Jugo natural de mora;1.25;17;6
-PAN01;Pan de yuca;0.50;30;10
-SAND01;Sánduche de jamón y queso;1.80;15;5
+PAN01;Pan de yuca;0.5;10;10
+SAND01;Sánduche de jamón y queso;1.8;15;5
+PIZ01;Margheritha;10.0;7;1
+EPN01;MESA;10.0;0;1
