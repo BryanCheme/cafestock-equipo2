@@ -7,10 +7,16 @@ import modelo.Venta;
 public class ReporteVentas {
 
     public static double calcularTotalPorRango(List<Venta> ventas, LocalDate fechaInicio, LocalDate fechaFin) {
-        double total = 0.0;
+        double suma = 0.0;
+
         for (Venta v : ventas) {
-            total += v.getTotal();
+            LocalDate fechaVenta = LocalDate.parse(v.getFecha());
+
+            if (!fechaVenta.isBefore(fechaInicio) && !fechaVenta.isAfter(fechaFin)) {
+                suma += v.getTotal();
+            }
         }
-        return total;
+
+        return suma;
     }
 }
