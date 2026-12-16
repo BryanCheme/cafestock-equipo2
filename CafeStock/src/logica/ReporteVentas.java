@@ -44,5 +44,12 @@ public class ReporteVentas {
 
         return codigos.subList(0, Math.min(5, codigos.size()));
     }
+    public static String obtenerMensajeReporte(List<Venta> ventas, LocalDate fechaInicio, LocalDate fechaFin) {
+        if (obtenerTopCincoProductos(ventas, fechaInicio, fechaFin).isEmpty()) {
+            return "No hay ventas en ese período";
+        }
+
+        return "";
+    }
 
 }
