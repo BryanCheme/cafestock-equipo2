@@ -47,7 +47,7 @@ public class ReporteVentasTest {
                 new Venta(2, "2026-12-01", "P002", "Capuchino", 9, 27.00),
                 new Venta(3, "2026-12-02", "P004", "Mocachino", 4, 14.00),
                 new Venta(4, "2026-12-02", "P001", "Cafe Americano", 7, 14.00),
-                new Venta(5, "2026-12-02", "P001", "Cafe Americano", 5, 10.00), // P001 suma 7 + 5 = 12 unidades
+                new Venta(5, "2026-12-02", "P001", "Cafe Americano", 5, 10.00),
                 new Venta(6, "2026-12-03", "P003", "Latte", 7, 21.00),
                 new Venta(7, "2026-12-03", "P005", "Expreso", 3, 4.50)
         );
@@ -60,4 +60,23 @@ public class ReporteVentasTest {
         assertEquals(5, topCinco.size());
         assertEquals(Arrays.asList("P001", "P002", "P003", "P004", "P005"), topCinco);
     }
+
+
+    @Test
+    public void ordenarEmpatesAlfabeticamente() {
+        List<Venta> ventas = Arrays.asList(
+                new Venta(1, "2026-12-01", "P001", "Cafe", 3, 9.00),
+                new Venta(2, "2026-12-02", "P002", "Azucar", 5, 5.00),
+                new Venta(3, "2026-12-03", "P001", "Cafe", 2, 6.00)
+        );
+
+        LocalDate fechaInicio = LocalDate.of(2026, 12, 1);
+        LocalDate fechaFin = LocalDate.of(2026, 12, 3);
+
+        List<String> topCinco = ReporteVentas.obtenerTopCincoProductos(ventas, fechaInicio, fechaFin);
+
+
+        assertEquals(Arrays.asList("P002", "P001"), topCinco);
+    }
+
 }
