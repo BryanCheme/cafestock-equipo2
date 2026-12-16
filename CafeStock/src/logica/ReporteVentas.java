@@ -44,4 +44,5 @@ public class ReporteVentas {
 
         return codigos.subList(0, Math.min(5, codigos.size()));
     }
+
 }

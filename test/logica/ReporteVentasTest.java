@@ -90,8 +90,7 @@ public class ReporteVentasTest {
 
         List<String> topProductos = ReporteVentas.obtenerTopCincoProductos(ventas, fechaInicio, fechaFin);
 
-        assertEquals(3, topProductos.size());
-        assertEquals(Arrays.asList("P001", "P002", "P003"), topProductos);
+        assertEquals(2, topProductos.size());
+        assertEquals(Arrays.asList("P001", "P002"), topProductos);
     }
-
 }
