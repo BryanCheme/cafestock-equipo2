@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="cafestock-equipo2">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/CafeStock/dist/cafestock-equipo2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

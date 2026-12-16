@@ -93,4 +93,15 @@ public class ReporteVentasTest {
         assertEquals(2, topProductos.size());
         assertEquals(Arrays.asList("P001", "P002"), topProductos);
     }
+
+    @Test
+    public void manejarPeriodoSinVentas() {
+        List<Venta> ventas = Arrays.asList();
+        LocalDate fechaInicio = LocalDate.of(2026, 12, 1);
+        LocalDate fechaFin = LocalDate.of(2026, 12, 3);
+
+        assertEquals(0.00, ReporteVentas.calcularTotalPorRango(ventas, fechaInicio, fechaFin), 0.001);
+        assertEquals("No hay ventas en ese período",
+                ReporteVentas.obtenerMensajeReporte(ventas, fechaInicio, fechaFin));
+    }
 }
