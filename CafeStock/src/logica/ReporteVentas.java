@@ -25,17 +25,22 @@ public class ReporteVentas {
 
     public static List<String> obtenerTopCincoProductos(List<Venta> ventas, LocalDate fechaInicio, LocalDate fechaFin) {
         Map<String, Integer> unidadesPorProducto = new HashMap<>();
+        Map<String, String> nombres = new HashMap<>();
 
         for (Venta v : ventas) {
             LocalDate fechaVenta = LocalDate.parse(v.getFecha());
 
             if (!fechaVenta.isBefore(fechaInicio) && !fechaVenta.isAfter(fechaFin)) {
                 unidadesPorProducto.merge(v.getCodigoProducto(), v.getCantidad(), Integer::sum);
+                nombres.put(v.getCodigoProducto(), v.getNombreProducto());
             }
         }
 
         List<String> codigos = new ArrayList<>(unidadesPorProducto.keySet());
-        codigos.sort((a, b) -> unidadesPorProducto.get(b) - unidadesPorProducto.get(a));
+        codigos.sort((a, b) -> {
+            int porUnidades = unidadesPorProducto.get(b) - unidadesPorProducto.get(a);
+            return porUnidades != 0 ? porUnidades : nombres.get(a).compareToIgnoreCase(nombres.get(b));
+        });
 
         return codigos.subList(0, Math.min(5, codigos.size()));
     }
