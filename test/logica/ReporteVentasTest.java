@@ -78,5 +78,20 @@ public class ReporteVentasTest {
 
         assertEquals(Arrays.asList("P002", "P001"), topCinco);
     }
+    @Test
+    public void mostrarMenosDeCincoProductosCuandoHayPocosEnElPeriodo() {
+        List<Venta> ventas = Arrays.asList(
+                new Venta(1, "2026-12-01", "P001", "Cafe Americano", 2, 6.00),
+                new Venta(2, "2026-12-02", "P002", "Capuchino", 1, 4.50)
+        );
+
+        LocalDate fechaInicio = LocalDate.of(2026, 12, 1);
+        LocalDate fechaFin = LocalDate.of(2026, 12, 3);
+
+        List<String> topProductos = ReporteVentas.obtenerTopCincoProductos(ventas, fechaInicio, fechaFin);
+
+        assertEquals(3, topProductos.size());
+        assertEquals(Arrays.asList("P001", "P002", "P003"), topProductos);
+    }
 
 }
