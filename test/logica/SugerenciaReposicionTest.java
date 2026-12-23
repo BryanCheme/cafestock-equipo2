@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 import modelo.Venta;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class SugerenciaReposicionTest {
@@ -74,4 +75,17 @@ public class SugerenciaReposicionTest {
         assertEquals(0, sugerencia);
     }
 
+
+    @Test
+    public void validarRangoDeUnoATreintaDias() {
+        int r1 = SugerenciaReposicion.calcularSugerencia(14, 1, 0);
+        int r30 = SugerenciaReposicion.calcularSugerencia(14, 30, 0);
+
+        assertEquals(2, r1);
+        assertEquals(60, r30);
+
+        assertThrows(IllegalArgumentException.class, () -> SugerenciaReposicion.validarDias("0"));
+        assertThrows(IllegalArgumentException.class, () -> SugerenciaReposicion.validarDias("31"));
+        assertThrows(IllegalArgumentException.class, () -> SugerenciaReposicion.validarDias("abc"));
+    }
 }
