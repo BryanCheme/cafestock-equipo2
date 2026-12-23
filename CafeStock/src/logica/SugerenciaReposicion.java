@@ -7,8 +7,9 @@ import modelo.Venta;
 public class SugerenciaReposicion {
 
     public static int calcularSugerencia(int unidadesUltimos7Dias, int diasHastaPedido, int stockActual) {
-        return (int) Math.ceil(unidadesUltimos7Dias * diasHastaPedido / 7.0) - stockActual;
+        return Math.max(0, (int) Math.ceil(unidadesUltimos7Dias * diasHastaPedido / 7.0) - stockActual);
     }
+
     public static int calcularSugerenciaPorRango(
             List<Venta> ventas,
             LocalDate inicio,
