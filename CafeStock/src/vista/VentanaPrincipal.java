@@ -333,14 +333,45 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             return;
         }
 
+        int diasPedido;
         try {
             SugerenciaReposicion.validarDias(dias);
-            mostrarMensajeSugerencia(" ");
+            diasPedido = Integer.parseInt(dias);
         } catch (NumberFormatException ex) {
             mostrarMensajeSugerencia("Ingrese un numero entero entre 1 y 30.");
+            return;
         } catch (IllegalArgumentException ex) {
             mostrarMensajeSugerencia(ex.getMessage());
+            return;
         }
+
+        LocalDate fin = LocalDate.now();
+        LocalDate inicio = fin.minusDays(6);
+
+        for (Producto p : productos) {
+            List<Venta> ventasProducto = filtrarVentasPorProducto(p.getCodigo());
+            int sugerencia = SugerenciaReposicion.calcularSugerenciaPorRango(
+                    ventasProducto,
+                    inicio,
+                    fin,
+                    diasPedido,
+                    p.getStockActual()
+            );
+            modeloSugerencias.addRow(new Object[]{p.getNombre(), sugerencia});
+        }
+
+        lblMensajeSugerencia.setForeground(java.awt.Color.GRAY);
+        lblMensajeSugerencia.setText("Ventana: " + inicio.format(DATE_FMT) + " a " + fin.format(DATE_FMT));
+    }
+
+    private List<Venta> filtrarVentasPorProducto(String codigoProducto) {
+        List<Venta> filtradas = new ArrayList<>();
+        for (Venta v : ventas) {
+            if (v.getCodigoProducto().equals(codigoProducto)) {
+                filtradas.add(v);
+            }
+        }
+        return filtradas;
     }
 
     private void mostrarMensajeSugerencia(String mensaje) {
