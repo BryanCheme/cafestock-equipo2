@@ -56,6 +56,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private JTable tablaVentas;
     private DefaultTableModel modeloVentas;
 
+    private JTextField txtFechaInicioReporte;
+    private JTextField txtFechaFinReporte;
+    private JButton btnGenerarReporte;
+    private JLabel lblTotalReporte;
+    private JTable tablaTopCinco;
+    private DefaultTableModel modeloTopCinco;
+
     public VentanaPrincipal() {
         initComponents();
         configurarInterfazCafeStock();
@@ -70,6 +77,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         JTabbedPane pestanas = new JTabbedPane();
         pestanas.addTab("Productos (HU-A1 / HU-A2)", crearPanelProductos());
         pestanas.addTab("Ventas (HU-A3)", crearPanelVentas());
+        pestanas.addTab("Reporte de Ventas (HU-A4)", crearPanelReporteVentas());
 
         getContentPane().removeAll();
         getContentPane().setLayout(new BorderLayout());
@@ -224,6 +232,54 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         panel.add(superiorVenta, BorderLayout.NORTH);
         panel.add(new JScrollPane(tablaVentas), BorderLayout.CENTER);
+        return panel;
+    }
+
+    private JPanel crearPanelReporteVentas() {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        JPanel formReporte = new JPanel(new GridLayout(3, 2, 8, 8));
+        formReporte.setBorder(BorderFactory.createTitledBorder("Reporte de Ventas por Rango de Fechas"));
+
+        String hoy = LocalDate.now().format(DATE_FMT);
+        txtFechaInicioReporte = new JTextField(hoy);
+        txtFechaFinReporte = new JTextField(hoy);
+        lblTotalReporte = new JLabel("$0.00");
+        lblTotalReporte.setFont(lblTotalReporte.getFont().deriveFont(Font.BOLD, 15f));
+
+        formReporte.add(new JLabel("Fecha inicial (AAAA-MM-DD):"));
+        formReporte.add(txtFechaInicioReporte);
+        formReporte.add(new JLabel("Fecha final (AAAA-MM-DD):"));
+        formReporte.add(txtFechaFinReporte);
+        formReporte.add(new JLabel("Total vendido en el periodo (USD):"));
+        formReporte.add(lblTotalReporte);
+
+        btnGenerarReporte = new JButton("Generar Reporte");
+
+        JPanel panelBtnReporte = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        panelBtnReporte.add(btnGenerarReporte);
+
+        JPanel superiorReporte = new JPanel(new BorderLayout(5, 5));
+        superiorReporte.add(formReporte, BorderLayout.CENTER);
+        superiorReporte.add(panelBtnReporte, BorderLayout.SOUTH);
+
+        modeloTopCinco = new DefaultTableModel(
+                new Object[]{"Posicion", "Codigo"}, 0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        tablaTopCinco = new JTable(modeloTopCinco);
+
+        JPanel panelTabla = new JPanel(new BorderLayout(5, 5));
+        panelTabla.setBorder(BorderFactory.createTitledBorder("Top 5 Productos Mas Vendidos"));
+        panelTabla.add(new JScrollPane(tablaTopCinco), BorderLayout.CENTER);
+
+        panel.add(superiorReporte, BorderLayout.NORTH);
+        panel.add(panelTabla, BorderLayout.CENTER);
         return panel;
     }
 
