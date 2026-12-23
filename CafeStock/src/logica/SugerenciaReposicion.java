@@ -29,4 +29,12 @@ public class SugerenciaReposicion {
 
         return calcularSugerencia(suma, diasHastaPedido, stockActual);
     }
+
+    public static void validarDias(String dias) {
+        int valor = Integer.parseInt(dias);
+        if (valor < 1 || valor > 30) {
+            throw new IllegalArgumentException("Los dias deben estar entre 1 y 30.");
+        }
+    }
+
 }
