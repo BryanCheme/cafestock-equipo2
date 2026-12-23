@@ -1,6 +1,10 @@
 package logica;
 
 import org.junit.jupiter.api.Test;
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.List;
+import modelo.Venta;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class SugerenciaReposicionTest {
@@ -18,5 +22,21 @@ public class SugerenciaReposicionTest {
         );
 
         assertEquals(6, sugerencia);
+    }
+    @Test
+    public void incluirHoyEnVentanaDeSieteDias() {
+        List<Venta> ventas = Arrays.asList(
+                new Venta(1, "2026-12-03", "P001", "Cafe Americano", 5, 15.00),
+                new Venta(2, "2026-12-04", "P001", "Cafe Americano", 4, 12.00),
+                new Venta(3, "2026-12-07", "P001", "Cafe Americano", 6, 18.00),
+                new Venta(4, "2026-12-10", "P001", "Cafe Americano", 4, 12.00)
+        );
+
+        LocalDate inicio = LocalDate.of(2026, 12, 4);
+        LocalDate fin = LocalDate.of(2026, 12, 10);
+
+        int res = SugerenciaReposicion.calcularSugerenciaPorRango(ventas, inicio, fin, 5, 4);
+
+        assertEquals(6, res);
     }
 }
