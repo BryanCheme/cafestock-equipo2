@@ -59,5 +59,19 @@ public class SugerenciaReposicionTest {
     }
 
 
+    @Test
+    public void sugerirCeroCuandoElStockAlcanza() {
+        int unidadesUltimos7Dias = 7;
+        int diasHastaPedido = 3;
+        int stockActual = 10;
+
+        int sugerencia = SugerenciaReposicion.calcularSugerencia(
+                unidadesUltimos7Dias,
+                diasHastaPedido,
+                stockActual
+        );
+
+        assertEquals(0, sugerencia);
+    }
 
 }
