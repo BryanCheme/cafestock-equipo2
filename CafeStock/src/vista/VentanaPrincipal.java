@@ -24,6 +24,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import logica.ReporteVentas;
+import logica.SugerenciaReposicion;
 import logica.Validador;
 import modelo.Producto;
 import modelo.Venta;
@@ -65,6 +66,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private JTable tablaTopCinco;
     private DefaultTableModel modeloTopCinco;
 
+    private JTextField txtDiasPedido;
+    private JLabel lblMensajeSugerencia;
+    private DefaultTableModel modeloSugerencias;
+
     public VentanaPrincipal() {
         initComponents();
         configurarInterfazCafeStock();
@@ -80,6 +85,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pestanas.addTab("Productos (HU-A1 / HU-A2)", crearPanelProductos());
         pestanas.addTab("Ventas (HU-A3)", crearPanelVentas());
         pestanas.addTab("Reporte de Ventas (HU-A4)", crearPanelReporteVentas());
+        pestanas.addTab("Sugerencia de Reposicion (HU-A5)", crearPanelSugerencia());
 
         getContentPane().removeAll();
         getContentPane().setLayout(new BorderLayout());
@@ -284,6 +290,62 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         panel.add(superiorReporte, BorderLayout.NORTH);
         panel.add(panelTabla, BorderLayout.CENTER);
         return panel;
+    }
+
+    private JPanel crearPanelSugerencia() {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        txtDiasPedido = new JTextField(8);
+        JButton btnCalcular = new JButton("Calcular");
+        btnCalcular.addActionListener(e -> validarDiasPedidoUI());
+
+        JPanel formulario = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        formulario.add(new JLabel("Dias hasta el proximo pedido (1 a 30):"));
+        formulario.add(txtDiasPedido);
+        formulario.add(btnCalcular);
+
+        lblMensajeSugerencia = new JLabel(" ");
+
+        JPanel superior = new JPanel(new BorderLayout(5, 5));
+        superior.setBorder(BorderFactory.createTitledBorder("Sugerencia de Reposicion"));
+        superior.add(formulario, BorderLayout.CENTER);
+        superior.add(lblMensajeSugerencia, BorderLayout.SOUTH);
+
+        modeloSugerencias = new DefaultTableModel(new Object[]{"Producto", "Unidades sugeridas"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        panel.add(superior, BorderLayout.NORTH);
+        panel.add(new JScrollPane(new JTable(modeloSugerencias)), BorderLayout.CENTER);
+        return panel;
+    }
+
+    private void validarDiasPedidoUI() {
+        modeloSugerencias.setRowCount(0);
+        String dias = txtDiasPedido.getText().trim();
+
+        if (dias.isEmpty()) {
+            mostrarMensajeSugerencia("Ingrese los dias hasta el proximo pedido.");
+            return;
+        }
+
+        try {
+            SugerenciaReposicion.validarDias(dias);
+            mostrarMensajeSugerencia(" ");
+        } catch (NumberFormatException ex) {
+            mostrarMensajeSugerencia("Ingrese un numero entero entre 1 y 30.");
+        } catch (IllegalArgumentException ex) {
+            mostrarMensajeSugerencia(ex.getMessage());
+        }
+    }
+
+    private void mostrarMensajeSugerencia(String mensaje) {
+        lblMensajeSugerencia.setForeground(java.awt.Color.RED);
+        lblMensajeSugerencia.setText(mensaje);
     }
 
     private void generarReporteUI() {
