@@ -6,6 +6,7 @@ import java.awt.Font;
 import java.awt.GridLayout;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -22,6 +23,7 @@ import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
+import logica.ReporteVentas;
 import logica.Validador;
 import modelo.Producto;
 import modelo.Venta;
@@ -256,6 +258,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         formReporte.add(lblTotalReporte);
 
         btnGenerarReporte = new JButton("Generar Reporte");
+        btnGenerarReporte.addActionListener(e -> generarReporteUI());
 
         JPanel panelBtnReporte = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         panelBtnReporte.add(btnGenerarReporte);
@@ -265,7 +268,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         superiorReporte.add(panelBtnReporte, BorderLayout.SOUTH);
 
         modeloTopCinco = new DefaultTableModel(
-                new Object[]{"Posicion", "Codigo"}, 0
+                new Object[]{"Posicion", "Codigo", "Producto"}, 0
         ) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -281,6 +284,55 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         panel.add(superiorReporte, BorderLayout.NORTH);
         panel.add(panelTabla, BorderLayout.CENTER);
         return panel;
+    }
+
+    private void generarReporteUI() {
+        lblTotalReporte.setText("$0.00");
+        modeloTopCinco.setRowCount(0);
+
+        String inicioStr = txtFechaInicioReporte.getText().trim();
+        String finStr = txtFechaFinReporte.getText().trim();
+        if (inicioStr.isEmpty() || finStr.isEmpty()) {
+            mostrarAviso("Ingrese la fecha inicial y la fecha final.");
+            return;
+        }
+
+        LocalDate inicio;
+        LocalDate fin;
+        try {
+            inicio = LocalDate.parse(inicioStr, DATE_FMT);
+            fin = LocalDate.parse(finStr, DATE_FMT);
+        } catch (DateTimeParseException ex) {
+            mostrarAviso("Las fechas deben ser validas y tener el formato AAAA-MM-DD (ej. 2026-12-22).");
+            return;
+        }
+        if (inicio.isAfter(fin)) {
+            mostrarAviso("La fecha inicial no puede ser posterior a la fecha final.");
+            return;
+        }
+
+        String mensaje = ReporteVentas.obtenerMensajeReporte(ventas, inicio, fin);
+        if (!mensaje.isEmpty()) {
+            JOptionPane.showMessageDialog(this, mensaje, "Reporte de ventas", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        double total = ReporteVentas.calcularTotalPorRango(ventas, inicio, fin);
+        lblTotalReporte.setText(String.format(Locale.US, "$%.2f", total));
+
+        int posicion = 1;
+        for (String codigo : ReporteVentas.obtenerTopCincoProductos(ventas, inicio, fin)) {
+            modeloTopCinco.addRow(new Object[]{posicion++, codigo, buscarNombreProducto(codigo)});
+        }
+    }
+
+    private String buscarNombreProducto(String codigo) {
+        for (Producto p : productos) {
+            if (p.getCodigo().equals(codigo)) {
+                return p.getNombre();
+            }
+        }
+        return "";
     }
 
     private void registrarProductoUI() {
