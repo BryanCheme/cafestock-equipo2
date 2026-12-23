@@ -39,4 +39,25 @@ public class SugerenciaReposicionTest {
 
         assertEquals(6, res);
     }
+
+    @Test
+    public void redondearSugerenciaHaciaArribaContandoDiasSinVentas() {
+
+        List<Venta> ventas = Arrays.asList(
+                new Venta(1, "2026-12-04", "P001", "Cafe Americano", 4, 12.00),
+                new Venta(2, "2026-12-07", "P001", "Cafe Americano", 3, 9.00),
+                new Venta(3, "2026-12-10", "P001", "Cafe Americano", 3, 9.00)
+        );
+
+        LocalDate inicio = LocalDate.of(2026, 12, 4);
+        LocalDate fin = LocalDate.of(2026, 12, 10);
+
+
+        int sugerencia = SugerenciaReposicion.calcularSugerenciaPorRango(ventas, inicio, fin, 3, 2);
+
+        assertEquals(3, sugerencia);
+    }
+
+
+
 }
